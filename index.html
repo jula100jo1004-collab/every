@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전북특별자치도 반려동물 동반 가능 관광지 나들이 찾기</title>
+  <!-- 오픈그래프(OG) 및 소셜 공유 썸네일 메타 태그 (깃허브 저장소 내 같은 경로에 og.png 업로드) -->
+  <meta name="description" content="전북특별자치도 반려동물 동반 가능 관광지 58곳 나들이 찾기 - 지역별 장소 수 그래프, 업체명 검색, 카카오맵 위치 확인">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전북특별자치도 반려동물 동반 가능 관광지 나들이 찾기">
+  <meta property="og:description" content="우리 어디든 함께 해!! 전북특별자치도 반려동물 동반 가능 관광지 58곳을 한눈에 찾아보세요.">
+  <meta property="og:image" content="./og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전북특별자치도 반려동물 동반 가능 관광지 나들이 찾기">
+  <meta name="twitter:description" content="우리 어디든 함께 해!! 전북특별자치도 반려동물 동반 가능 관광지 58곳을 한눈에 찾아보세요.">
+  <meta name="twitter:image" content="./og.png">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Pretendard & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F2EDE4',
+            sage: {
+              50: '#F4F7F4',
+              100: '#E3ECE4',
+              500: '#5C8265',
+              600: '#496A51',
+              700: '#38523E',
+            },
+            terracotta: {
+              50: '#FDF5F2',
+              100: '#FAE6DF',
+              500: '#D97254',
+              600: '#C05A3C',
+            },
+            kakao: {
+              DEFAULT: '#FEE500',
+              hover: '#FADA0A',
+              text: '#191919'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 커스텀 스크롤바 및 부드러운 애니메이션 */
+    body {
+      background-color: #FAF8F5;
+      color: #262320;
+    }
+    .bar-fill {
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(38, 35, 32, 0.08), 0 8px 10px -6px rgba(38, 35, 32, 0.04);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-sage-100 selection:text-sage-700">
+
+  <!-- 상단 헤더 영역 -->
+  <header class="bg-white border-b border-stone-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- 발바닥 아이콘 (인라인 SVG) -->
+          <div class="w-11 h-11 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8.5 3.5c1.1 0 2 1.1 2 2.5s-.9 2.5-2 2.5-2-1.1-2-2.5.9-2.5 2-2.5zm7 0c1.1 0 2 1.1 2 2.5s-.9 2.5-2 2.5-2-1.1-2-2.5.9-2.5 2-2.5zM4.5 8.5c1.1 0 2 1 2 2.2s-.9 2.3-2 2.3-2-1-2-2.3.9-2.2 2-2.2zm15 0c1.1 0 2 1 2 2.2s-.9 2.3-2 2.3-2-1-2-2.3.9-2.2 2-2.2zM12 11c2.8 0 5.5 2.2 6.2 5.2.5 2.1-.9 4.3-3.1 4.3-1.2 0-2-.5-3.1-.5s-1.9.5-3.1.5c-2.2 0-3.6-2.2-3.1-4.3C6.5 13.2 9.2 11 12 11z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700">전북특별자치도 공식 CSV 데이터</span>
+              <span id="totalBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-terracotta-100 text-terracotta-600">전체 58곳</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold text-stone-900 tracking-tight mt-0.5">
+              반려동물 동반 가능 관광지 나들이 찾기
+            </h1>
+          </div>
+        </div>
+
+        <!-- 현재 필터 결과 요약 배지 -->
+        <div class="flex items-center gap-2 self-start sm:self-center bg-sand/70 px-3.5 py-2 rounded-xl border border-stone-200/70">
+          <span class="text-xs sm:text-sm text-stone-600 font-medium">검색된 장소</span>
+          <span id="filteredCountText" class="text-base sm:text-lg font-extrabold text-sage-700">58곳</span>
+          <span class="text-xs text-stone-400">/ 58곳</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 상단 대시보드: 지역별 장소 수 그래프 + 검색 및 지역 필터 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- 1) 지역별 장소 수 그래프 (7컬럼) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              지역별 장소 수 그래프
+            </h2>
+            <p class="text-xs text-stone-500 mt-0.5">막대를 클릭하면 해당 지역의 관광지만 모아볼 수 있습니다.</p>
+          </div>
+          <span class="text-xs font-medium text-stone-500 bg-stone-100 px-2.5 py-1 rounded-lg">단위: 곳</span>
+        </div>
+
+        <!-- 그래프 컨테이너 (JS로 동적 렌더링) -->
+        <div id="regionChart" class="space-y-2.5 my-auto" role="region" aria-label="지역별 반려동물 동반 관광지 수 그래프">
+          <!-- JS 렌더링 영역 -->
+        </div>
+      </div>
+
+      <!-- 2) 이름 검색 & 지역 버튼 필터 (5컬럼) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-sm flex flex-col justify-between space-y-5">
+        <!-- 이름 검색 -->
+        <div>
+          <label for="searchInput" class="block text-base sm:text-lg font-bold text-stone-900 mb-1.5 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            업체명(관광지명) 검색
+          </label>
+          <p class="text-xs text-stone-500 mb-3">찾고 싶은 관광지 이름을 입력해 주세요.</p>
+          <div class="relative">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="예: 한옥마을, 수목원, 해수욕장, 공원..."
+              class="w-full pl-4 pr-11 py-3 bg-cream border border-stone-300 rounded-xl text-sm sm:text-base text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              title="검색어 지우기"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-stone-400 hover:text-stone-700 rounded-lg hover:bg-stone-200/60 transition"
+              aria-label="검색어 지우기"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 지역 선택 버튼 -->
+        <div class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-bold text-stone-800">지역 선택</span>
+            <button
+              type="button"
+              id="resetFilterBtn"
+              class="text-xs font-semibold text-terracotta-600 hover:text-terracotta-500 underline underline-offset-2 hidden"
+            >
+              필터 초기화
+            </button>
+          </div>
+          <div id="regionButtons" class="flex flex-wrap gap-2" role="group" aria-label="지역별 필터 버튼">
+            <!-- JS 렌더링 영역 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 카드 목록 헤더 -->
+    <section aria-label="관광지 목록">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-extrabold text-stone-900" id="listHeading">전체 나들이 장소</h2>
+          <span id="listSubBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sage-500 text-white">58곳</span>
+        </div>
+        <p class="text-xs text-stone-500">
+          * CSV 원본 데이터 기준이며, 비어 있는 항목은 ‘정보 없음’으로 표기됩니다.
+        </p>
+      </div>
+
+      <!-- 관광지 카드 그리드 -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- JS 렌더링 영역 -->
+      </div>
+
+      <!-- 검색 결과 없음 안내 -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-stone-200/80 p-10 sm:p-14 text-center my-4">
+        <div class="w-14 h-14 rounded-full bg-sand text-stone-500 flex items-center justify-center mx-auto mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-800">조건에 맞는 나들이 장소가 없습니다</h3>
+        <p class="text-sm text-stone-500 mt-1">다른 지역을 선택하거나 검색어를 변경해 보세요.</p>
+        <button
+          type="button"
+          id="emptyResetBtn"
+          class="mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition shadow-sm"
+        >
+          전체 58곳 다시 보기
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-white border-t border-stone-200/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <p>데이터 출처: 전북특별자치도_반려동물 동반 가능 관광지_20260716.csv (총 58곳 원본 수록)</p>
+      <p>방문 전 반려동물 동반 세부 규정 및 운영 여부를 확인하시기 바랍니다.</p>
+    </div>
+  </footer>
+
+  <!-- 데이터 및 앱 동작 스크립트 -->
+  <script>
+    /**
+     * [데이터 규칙 준수]
+     * 첨부된 CSV(전북특별자치도_반려동물 동반 가능 관광지_20260716.csv)의
+     * 58개 행과 값을 일절 수정·추가·삭제 없이 그대로 수록한 원본 데이터 배열입니다.
+     */
+    const TOUR_SPOTS = [
+      {"연번": "1", "구분": "전주시", "관광지명": "경기전", "주소": "전주시 완산구 태조로 44", "연락처": "063-281-2788", "비고": "정보 없음"},
+      {"연번": "2", "구분": "전주시", "관광지명": "동물원", "주소": "전주시 덕진구 소리로 68", "연락처": "063-281-6759", "비고": "정보 없음"},
+      {"연번": "3", "구분": "전주시", "관광지명": "팔복예술공장", "주소": "전주시 덕진구 구렛들1길 46", "연락처": "063-211-0288", "비고": "실내 동반 불가"},
+      {"연번": "4", "구분": "전주시", "관광지명": "덕진공원", "주소": "전주시 권삼득로 390-1", "연락처": "063-281-8661", "비고": "정보 없음"},
+      {"연번": "5", "구분": "전주시", "관광지명": "전주한옥마을", "주소": "전주시 완산구 기린대로 99", "연락처": "063-282-1330", "비고": "정보 없음"},
+      {"연번": "6", "구분": "전주시", "관광지명": "전주향교", "주소": "전주시 완산구 향교실 139", "연락처": "063-288-4544", "비고": "실내 동반 불가"},
+      {"연번": "7", "구분": "전주시", "관광지명": "세병공원", "주소": "전주시 덕진구 세별로 177-44", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "8", "구분": "전주시", "관광지명": "완산공원", "주소": "전주시 완산구 동완산동 612번지", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "9", "구분": "전주시", "관광지명": "한국도로공사 전주수목원", "주소": "전주시 덕진구 번영로 462-45", "연락처": "1588-2504", "비고": "정보 없음"},
+      {"연번": "10", "구분": "군산시", "관광지명": "은파호수공원", "주소": "군산시 나운동 1223-4번지", "연락처": "063-454-4895", "비고": "정보 없음"},
+      {"연번": "11", "구분": "군산시", "관광지명": "금강생태습지공원", "주소": "군산시 성산면 성덕리 419-6번지", "연락처": "전화번호없음", "비고": "2022년 한국관광공사 주관 '눈치보지마시개 길' 선정"},
+      {"연번": "12", "구분": "익산시", "관광지명": "용안생태습지공원", "주소": "전북 익산시 용안면 난포리 313-13", "연락처": "063-861-9908", "비고": "정보 없음"},
+      {"연번": "13", "구분": "익산시", "관광지명": "서동농촌테마공원", "주소": "전북 익산시 금마면 신용리 433-2", "연락처": "063-838-9983", "비고": "정보 없음"},
+      {"연번": "14", "구분": "익산시", "관광지명": "성당포구 바람개비길", "주소": "전북 익산시 성당면 성당로 762", "연락처": "063-892-3918", "비고": "정보 없음"},
+      {"연번": "15", "구분": "익산시", "관광지명": "중앙체육공원", "주소": "전북특별자치도 익산시 하나로 322", "연락처": "063-859-4613", "비고": "정보 없음"},
+      {"연번": "16", "구분": "익산시", "관광지명": "이상한 교도소", "주소": "전북 익산시 성당면 함낭로 207", "연락처": "063-859-3836", "비고": "정보 없음"},
+      {"연번": "17", "구분": "익산시", "관광지명": "웅포곰개나루캠핑장", "주소": "전북 익산시 웅포면 강변로 25", "연락처": "0507-1314-1578", "비고": "정보 없음"},
+      {"연번": "18", "구분": "익산시", "관광지명": "신흥공원", "주소": "전북 익산시 신흥동 산22-1", "연락처": "063-859-5894", "비고": "정보 없음"},
+      {"연번": "19", "구분": "익산시", "관광지명": "산림문화체험관", "주소": "전북 익산시 웅포면 녹차마을길 83-36", "연락처": "0507-1333-1910", "비고": "실내 동반 불가"},
+      {"연번": "20", "구분": "익산시", "관광지명": "유천생태습지공원", "주소": "전북 익산시 금강동 992-5", "연락처": " 063-859-4466", "비고": "정보 없음"},
+      {"연번": "21", "구분": "익산시", "관광지명": "함라한옥체험단지", "주소": "전북 익산시 함라면 함라교동길 25", "연락처": "0507-1479-4302", "비고": "정보 없음"},
+      {"연번": "22", "구분": "익산시", "관광지명": "다송무지개매화마을", "주소": "전북 익산시 함열읍 익산대로 1324-21", "연락처": "0507-1426-5600", "비고": "반려동물 놀이터 : 이용시간 10시 ~ 18시, 하절기(6~8월) 10시 ~ 20시"},
+      {"연번": "23", "구분": "익산시", "관광지명": "달빛소리수목원", "주소": "전북 익산시 춘포면 천서길 149", "연락처": "063-834-9065", "비고": "정보 없음"},
+      {"연번": "24", "구분": "익산시", "관광지명": "미륵산 둘레길", "주소": "전북 익산시 금마면 기양리 119-9", "연락처": "063-859-4970", "비고": "정보 없음"},
+      {"연번": "25", "구분": "익산시", "관광지명": "서동공원", "주소": "전북 익산시 금마면 고도9길 41-14", "연락처": "063-859-9999", "비고": "정보 없음"},
+      {"연번": "26", "구분": "익산시", "관광지명": "왕궁보석테마관광지 ", "주소": "전북 익산시 왕궁면 동용리 562", "연락처": "063-859-4641", "비고": "실내 동반 불가"},
+      {"연번": "27", "구분": "남원시", "관광지명": "요천생태습지공원 ", "주소": "남원시 주생면 중동리 1275번지", "연락처": "063-620-4885", "비고": "▶실외시설▶이용시간 : 연중무휴 24시간 상시개방(야간조명 밝지 않으니 일몰전 방문 권장)▶입 장 료 : 무료  ▶규모 : 145,298㎡(습지부 69,736 / 단지부 75,562)▶주요시설 -습지부 : 생태탐방로, 관찰, 전망데크, 쉼터의자, 교목, 관목, 수생식물 등 -단비주 : 야구장, 다목적구장, 애견놀이터, 모정, 생태탐방로,  화장실, 식수대, 파고라, 주차장, 야외용 탁자, 의자 등 ▶반려동물 시설 : 반려견 놀이대, 그늘막, 화장실, 중·대형견  전용 공간과 소형견 전용 공간, 격리실 등 구분등 편의시설 "},
+      {"연번": "28", "구분": "김제시", "관광지명": "벽골제", "주소": "전북 김제시 부량면 벽골제로 442", "연락처": "063-540-4994", "비고": "실내 동반 불가"},
+      {"연번": "29", "구분": "진안군", "관광지명": "눈치보지마시개길(진안고원길 9구간)", "주소": "진안군 주천면 동상주천로 1996-13", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "30", "구분": "진안군", "관광지명": "운일암반일암", "주소": "진안군 주천면 대불리 85-2 ", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "31", "구분": "진안군", "관광지명": "주천생태공원", "주소": "진안군 주천면 신양리 705-2", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "32", "구분": "진안군", "관광지명": "진안운산인공습지공원", "주소": "진안군 진안읍 운산리 950", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "33", "구분": "진안군", "관광지명": "마이정원", "주소": "진안군 진안읍 단양리 490", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "34", "구분": "진안군", "관광지명": "용담댐 조각공원", "주소": "진안군 안천면 삼락리 1101-7", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "35", "구분": "진안군", "관광지명": "부귀 메타세쿼이아길", "주소": "진안군 부귀면 세동리 69-15", "연락처": "전화번호없음", "비고": "정보 없음"},
+      {"연번": "36", "구분": "장수군", "관광지명": "뜬봉샘생태공원", "주소": "?장수군 장수읍 수분리 산39-3", "연락처": "063-350-2549", "비고": "정보 없음"},
+      {"연번": "37", "구분": "장수군", "관광지명": "승마레저파크", "주소": "장수군 장수읍 승마로 74", "연락처": "063-353-8883", "비고": "정보 없음"},
+      {"연번": "38", "구분": "장수군", "관광지명": "논개생가지", "주소": "장수군 장계면 의암로 558", "연락처": "063-352-2550", "비고": "실내동반불가"},
+      {"연번": "39", "구분": "장수군", "관광지명": "장수 누리파크", "주소": "장수군 장수읍 논개사당길 65", "연락처": "063-352-5660", "비고": "정보 없음"},
+      {"연번": "40", "구분": "임실군", "관광지명": "임실치즈테마파크", "주소": "전북특별자치도 임실군 성수면 도인2길 50", "연락처": "063-643-9541", "비고": "일부 실내 체험관·카페 등은 동반 불가"},
+      {"연번": "41", "구분": "임실군", "관광지명": "오수의견 관광지", "주소": "전북특별자치도 임실군 오수면 의견로3", "연락처": "063-640-4481", "비고": "주요시설 ▶오수반려누리 09~18시 ▶반려누리 펫카페 09시~18시 ▶오수의견 국민여가 캠핑장(수요일 휴무)"},
+      {"연번": "42", "구분": "임실군", "관광지명": "사선대관광지", "주소": "임실군 관촌면 사선2길 68-7", "연락처": "063-640-2922", "비고": "정보 없음"},
+      {"연번": "43", "구분": "임실군", "관광지명": "붕어섬 생태공원", "주소": "임실군 운암면 입석1길 59", "연락처": "063-640-4594", "비고": "출렁다리 입장시 케이지 필수. 10kg미만 소형견, 동물등록이 되어있는 반려견만 입장가능"},
+      {"연번": "44", "구분": "임실군", "관광지명": "성수산왕의숲자연휴양림", "주소": "임실군 성수면 성수산길 371 일원", "연락처": "063-640-4683", "비고": "자연휴양림에 반려동물 입장 가능단, 숙박시설은 출입 불가(보조견을 동반한 장애인은 예외로 함)"},
+      {"연번": "45", "구분": "순창군", "관광지명": "채계산 출렁다리", "주소": "전북특별자치도 순창군 적성면 괴정리 1613", "연락처": "063-650-1642", "비고": "정보 없음"},
+      {"연번": "46", "구분": "순창군", "관광지명": "발효테마파크", "주소": "전북특별자치도 순창군 순창읍 장류로 55", "연락처": "063-652-6501", "비고": "실외 가능 / 실내 동반 불가(안내견 실내 가능)"},
+      {"연번": "47", "구분": "순창군", "관광지명": "향가유원지", "주소": "전북특별자치도 순창군 풍산면 향가로 향가마을 일원", "연락처": "063-650-1622", "비고": "열린관광지"},
+      {"연번": "48", "구분": "순창군", "관광지명": "양지천·경천 꽃잔디길", "주소": "전북특별자치도 순창군 순창읍 남계리 964-47 일원", "연락처": "063-650-1825", "비고": "정보 없음"},
+      {"연번": "49", "구분": "고창군", "관광지명": "복분자유원지", "주소": "전북특별자치도 고창군 부안면 용산리 594", "연락처": "063-560-2953", "비고": "정보 없음"},
+      {"연번": "50", "구분": "고창군", "관광지명": "운곡람사르습지", "주소": "전북특별자치도 고창군 아산면 운곡서원길 15", "연락처": "063-560-2692", "비고": "정보 없음"},
+      {"연번": "51", "구분": "고창군", "관광지명": "동호국민여가캠핑장", "주소": "전북특별자치도 고창군 해리면 명사십리로 887", "연락처": "063-560-8924", "비고": "정보 없음"},
+      {"연번": "52", "구분": "고창군", "관광지명": "선운산 도립공원", "주소": "전북특별자치도 고창군 아산면 선운사로 250", "연락처": "063-560-8683", "비고": "정보 없음"},
+      {"연번": "53", "구분": "고창군", "관광지명": "고창세계유산 고인돌 박물관&유적지", "주소": "전북특별자치도 고창군 고창읍 고인돌공원길 74", "연락처": "063-560-8672", "비고": "박물관 내(케이지 이용 시 동반 가능) / 유적지(목줄 착용 시 동반 가능)"},
+      {"연번": "54", "구분": "고창군", "관광지명": "구시포해수욕장", "주소": "전북특별자치도 고창군 상하면 진암구시포로 545", "연락처": "063-560-2946", "비고": "정보 없음"},
+      {"연번": "55", "구분": "고창군", "관광지명": "동호해수욕장", "주소": "전북특별자치고 고창군 해리면 동호리 구동호1길 17-9", "연락처": "063-560-2646", "비고": "정보 없음"},
+      {"연번": "56", "구분": "부안군", "관광지명": "모항해수욕장", "주소": "변산면 도청리 203-1번지 일원", "연락처": "063-580-4789", "비고": "동반 입수 불가"},
+      {"연번": "57", "구분": "부안군", "관광지명": "변산해수욕장", "주소": "변산면 대항리 603번지 일원", "연락처": "063-580-4789", "비고": "동반 입수 불가"},
+      {"연번": "58", "구분": "부안군", "관광지명": "격포해수욕장", "주소": "변산면 격포리 284-12번지 일원", "연락처": "063-580-4739", "비고": "동반 입수 불가"}
+    ];
+
+    // 애플리케이션 상태 관리
+    const state = {
+      selectedRegion: '전체',
+      searchQuery: ''
+    };
+
+    // DOM 요소 참조
+    const regionChartEl = document.getElementById('regionChart');
+    const regionButtonsEl = document.getElementById('regionButtons');
+    const cardsGridEl = document.getElementById('cardsGrid');
+    const emptyStateEl = document.getElementById('emptyState');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+    const resetFilterBtnEl = document.getElementById('resetFilterBtn');
+    const emptyResetBtnEl = document.getElementById('emptyResetBtn');
+    const filteredCountTextEl = document.getElementById('filteredCountText');
+    const listHeadingEl = document.getElementById('listHeading');
+    const listSubBadgeEl = document.getElementById('listSubBadge');
+
+    // CSV 등장 순서대로 지역 목록 및 개수 집계
+    const regionStats = (() => {
+      const map = new Map();
+      TOUR_SPOTS.forEach(item => {
+        const region = item['구분'] || '정보 없음';
+        map.set(region, (map.get(region) || 0) + 1);
+      });
+      return Array.from(map.entries()).map(([region, count]) => ({ region, count }));
+    })();
+
+    const maxRegionCount = Math.max(...regionStats.map(r => r.count), 1);
+
+    // HTML 이스케이프 헬퍼 (원본 문자열 변형 없이 안전하게 DOM 삽입)
+    function escapeHTML(str) {
+      if (str === null || str === undefined || str === '') return '정보 없음';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 빈 값 처리 헬퍼 (빈 값인 경우 "정보 없음" 반환, 값이 있으면 원본 그대로 유지)
+    function displayValue(val) {
+      if (val === null || val === undefined || String(val) === '') {
+        return '정보 없음';
+      }
+      return String(val);
+    }
+
+    // 1. 지역별 장소 수 그래프 렌더링
+    function renderChart() {
+      regionChartEl.innerHTML = regionStats.map(({ region, count }) => {
+        const percentage = Math.round((count / maxRegionCount) * 100);
+        const isSelected = state.selectedRegion === region;
+        const barColorClass = isSelected
+          ? 'bg-terracotta-500'
+          : 'bg-sage-500 group-hover:bg-sage-600';
+        const labelClass = isSelected
+          ? 'text-terracotta-600 font-extrabold'
+          : 'text-stone-700 font-semibold group-hover:text-stone-900';
+        const rowBgClass = isSelected
+          ? 'bg-terracotta-50/80 ring-1 ring-terracotta-500/30'
+          : 'hover:bg-stone-50';
+
+        return `
+          <button
+            type="button"
+            data-region="${escapeHTML(region)}"
+            class="chart-bar-btn group w-full flex items-center gap-3 px-2.5 py-1.5 rounded-xl text-left transition ${rowBgClass}"
+            title="${escapeHTML(region)} (${count}곳) 필터링"
+          >
+            <span class="w-14 sm:w-16 text-xs sm:text-sm shrink-0 ${labelClass}">${escapeHTML(region)}</span>
+            <div class="flex-1 h-5 bg-stone-100 rounded-full overflow-hidden p-0.5">
+              <div
+                class="bar-fill h-full rounded-full ${barColorClass}"
+                style="width: ${Math.max(percentage, 6)}%"
+              ></div>
+            </div>
+            <span class="w-10 text-right text-xs sm:text-sm font-bold ${isSelected ? 'text-terracotta-600' : 'text-stone-700'} shrink-0">
+              ${count}곳
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // 그래프 막대 클릭 이벤트 연결
+      regionChartEl.querySelectorAll('.chart-bar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const clickedRegion = btn.getAttribute('data-region');
+          state.selectedRegion = (state.selectedRegion === clickedRegion) ? '전체' : clickedRegion;
+          updateUI();
+        });
+      });
+    }
+
+    // 2. 지역 필터 버튼 렌더링
+    function renderRegionButtons() {
+      const allBtnActive = state.selectedRegion === '전체';
+      const allBtnHtml = `
+        <button
+          type="button"
+          data-region="전체"
+          class="region-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-2xs ${
+            allBtnActive
+              ? 'bg-sage-600 text-white shadow-sm ring-2 ring-sage-600/20'
+              : 'bg-cream text-stone-700 border border-stone-200 hover:bg-stone-100'
+          }"
+        >
+          전체 <span class="opacity-85">(${TOUR_SPOTS.length})</span>
+        </button>
+      `;
+
+      const regionalBtnsHtml = regionStats.map(({ region, count }) => {
+        const isActive = state.selectedRegion === region;
+        return `
+          <button
+            type="button"
+            data-region="${escapeHTML(region)}"
+            class="region-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+              isActive
+                ? 'bg-sage-600 text-white font-bold shadow-sm ring-2 ring-sage-600/20'
+                : 'bg-cream text-stone-700 border border-stone-200 hover:bg-stone-100'
+            }"
+          >
+            ${escapeHTML(region)} <span class="opacity-80">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      regionButtonsEl.innerHTML = allBtnHtml + regionalBtnsHtml;
+
+      regionButtonsEl.querySelectorAll('.region-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedRegion = btn.getAttribute('data-region');
+          updateUI();
+        });
+      });
+    }
+
+    // 3. 필터링된 데이터 계산
+    function getFilteredSpots() {
+      const query = state.searchQuery.trim().toLowerCase();
+      return TOUR_SPOTS.filter(item => {
+        const matchesRegion = state.selectedRegion === '전체' || item['구분'] === state.selectedRegion;
+        const placeName = (item['관광지명'] || '').toLowerCase();
+        const matchesName = !query || placeName.includes(query);
+        return matchesRegion && matchesName;
+      });
+    }
+
+    // 4. 관광지 카드 목록 렌더링
+    function renderCards(spots) {
+      filteredCountTextEl.textContent = `${spots.length}곳`;
+      listSubBadgeEl.textContent = `${spots.length}곳`;
+
+      // 상단 제목 업데이트
+      if (state.selectedRegion === '전체' && !state.searchQuery.trim()) {
+        listHeadingEl.textContent = '전체 나들이 장소';
+      } else if (state.selectedRegion !== '전체' && !state.searchQuery.trim()) {
+        listHeadingEl.textContent = `${state.selectedRegion} 나들이 장소`;
+      } else if (state.selectedRegion === '전체' && state.searchQuery.trim()) {
+        listHeadingEl.textContent = `'${state.searchQuery.trim()}' 검색 결과`;
+      } else {
+        listHeadingEl.textContent = `${state.selectedRegion} · '${state.searchQuery.trim()}' 검색 결과`;
+      }
+
+      // 필터 초기화 버튼 표시 여부
+      const hasActiveFilter = state.selectedRegion !== '전체' || state.searchQuery.trim() !== '';
+      resetFilterBtnEl.classList.toggle('hidden', !hasActiveFilter);
+      clearSearchBtnEl.classList.toggle('hidden', state.searchQuery === '');
+
+      if (spots.length === 0) {
+        cardsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      cardsGridEl.innerHTML = spots.map(item => {
+        // CSV 값 매핑 (원본 문자열 일절 수정 없음, 빈 값만 "정보 없음")
+        const seq = displayValue(item['연번']);
+        const region = displayValue(item['구분']);
+        const placeName = displayValue(item['관광지명']); // 업체명
+        const address = displayValue(item['주소']);       // 주소
+        const phone = displayValue(item['연락처']);       // 전화번호
+        const hours = '정보 없음';                        // 이용시간 (CSV 미제공 항목)
+        const homepage = '정보 없음';                     // 홈페이지 (CSV 미제공 항목)
+        const note = displayValue(item['비고']);          // 비고 (CSV 원본 유지)
+
+        // 카카오맵 검색 링크 생성: map.kakao.com/link/search/주소
+        const rawAddress = item['주소'] ? String(item['주소']) : '';
+        const kakaoMapUrl = `https://map.kakao.com/link/search/${encodeURIComponent(rawAddress)}`;
+
+        const isPhoneMissing = phone === '전화번호없음' || phone === '정보 없음';
+        const hasNote = note !== '정보 없음';
+
+        return `
+          <article class="card-hover bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 flex flex-col justify-between shadow-2xs">
+            <div>
+              <!-- 카드 상단: 지역 배지 및 연번 -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
+                  ${escapeHTML(region)}
+                </span>
+                <span class="text-xs font-medium text-stone-400">No. ${escapeHTML(seq)}</span>
+              </div>
+
+              <!-- 업체명 -->
+              <h3 class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug mb-4 break-keep">
+                ${escapeHTML(placeName)}
+              </h3>
+
+              <!-- 상세 정보 리스트: 업체명, 주소, 전화번호, 이용시간, 홈페이지 (+ 비고) -->
+              <dl class="space-y-2.5 text-sm border-t border-stone-100 pt-3.5">
+                <div class="flex items-start gap-2.5">
+                  <dt class="w-16 shrink-0 text-xs font-bold text-stone-500 pt-0.5">업체명</dt>
+                  <dd class="text-stone-800 font-semibold break-all">${escapeHTML(placeName)}</dd>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <dt class="w-16 shrink-0 text-xs font-bold text-stone-500 pt-0.5">주소</dt>
+                  <dd class="text-stone-800 break-keep">${escapeHTML(address)}</dd>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <dt class="w-16 shrink-0 text-xs font-bold text-stone-500 pt-0.5">전화번호</dt>
+                  <dd class="${isPhoneMissing ? 'text-stone-400' : 'text-stone-800 font-medium'}">${escapeHTML(phone)}</dd>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <dt class="w-16 shrink-0 text-xs font-bold text-stone-500 pt-0.5">이용시간</dt>
+                  <dd class="text-stone-400">${escapeHTML(hours)}</dd>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <dt class="w-16 shrink-0 text-xs font-bold text-stone-500 pt-0.5">홈페이지</dt>
+                  <dd class="text-stone-400">${escapeHTML(homepage)}</dd>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <dt class="w-16 shrink-0 text-xs font-bold text-stone-500 pt-0.5">비고</dt>
+                  <dd class="${hasNote ? 'text-terracotta-600 bg-terracotta-50 px-2.5 py-1.5 rounded-lg text-xs leading-relaxed font-medium w-full' : 'text-stone-400'}">${escapeHTML(note)}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- 하단 액션 버튼: [지도에서 보기] -->
+            <div class="mt-5 pt-4 border-t border-stone-100">
+              <a
+                href="${kakaoMapUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-kakao hover:bg-kakao-hover text-kakao-text font-bold text-sm transition shadow-2xs active:scale-[0.99]"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>지도에서 보기</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 전체 UI 동기화
+    function updateUI() {
+      renderChart();
+      renderRegionButtons();
+      const filtered = getFilteredSpots();
+      renderCards(filtered);
+    }
+
+    // 이벤트 리스너 등록
+    searchInputEl.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      updateUI();
+    });
+
+    clearSearchBtnEl.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      searchInputEl.focus();
+      updateUI();
+    });
+
+    function resetAllFilters() {
+      state.selectedRegion = '전체';
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      updateUI();
+    }
+
+    resetFilterBtnEl.addEventListener('click', resetAllFilters);
+    emptyResetBtnEl.addEventListener('click', resetAllFilters);
+
+    // 초기 렌더링 실행
+    updateUI();
+  </script>
+</body>
+</html>
